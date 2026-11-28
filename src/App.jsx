@@ -23,6 +23,15 @@ function App() {
     reload();
   };
 
+  const removeMeal = async (id) => {
+    const result = await supabase.from("meals").delete().eq("id", id);
+    if (result.error) {
+      console.log(result.error.message);
+      return;
+    }
+    reload();
+  };
+
   return (
     <div>
       <h1>Potluck</h1>
@@ -34,12 +43,10 @@ function App() {
       </form>
       <p>{error}</p>
       {data.map((meal) => (
-        <MealCard key={meal.id} meal={meal} />
+        <MealCard key={meal.id} meal={meal} onRemove={removeMeal} />
       ))}
     </div>
   );
 }
 
 export default App;
-
-
